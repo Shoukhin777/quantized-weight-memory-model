@@ -1,0 +1,21 @@
+# Quantized Weight Memory Model
+
+> Estimate stored tensor weight bytes with per-group quantization metadata and explicit tensor alignment.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Tensor parameter counts, bits per value, quantization group size, group metadata bytes and alignment.
+- Output: Per-tensor packed weight, group metadata and aligned storage bytes, aggregate total.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Storage layout arithmetic only; not actual GGUF/GPTQ/AWQ parsing, runtime VRAM prediction, KV cache or allocator overhead.
